@@ -8,16 +8,15 @@ type Props = {
     title: string;
     onPress: () => void;
     loading?: boolean;
-    disabled?: boolean;
     style?: ViewStyle;
 };
 
-export default function PrimaryButton({ title, onPress, loading, disabled, style }: Props) {
+export default function PrimaryButton({ title, onPress, loading, style }: Props) {
     return (
         <TouchableOpacity
-            style={[styles.button, style, disabled && styles.disabled]}
+            style={[styles.button, style, loading && styles.disabled]}
             onPress={onPress}
-            disabled={loading || disabled}
+            disabled={loading}
             activeOpacity={0.8}
         >
             {loading ? <ActivityIndicator color={colors.white} /> : <Text style={styles.text}>{title}</Text>}

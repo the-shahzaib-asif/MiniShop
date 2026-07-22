@@ -23,24 +23,26 @@ export default function LoginScreen({ navigation }: Props) {
     const [eyeIcon, setEyeIcon] = useState('false');
 
     const handleLogin = async () => {
-        setError(null);
+    setError(null);
 
-        if (!username.trim() || !password.trim()) {
-            setError('Please enter username and password');
-            return;
-        }
+    if (!username.trim() || !password.trim()) {
+        setError('Please enter username and password');
+        return;
+    }
 
-        setLoading(true);
+    setLoading(true);
+    try {
         const result = await dispatch(userLogin({ username: username.trim(), password: password.trim() }));
-        setLoading(false);
 
         if (userLogin.fulfilled.match(result)) {
             navigation.replace('Home');
-            console.log('LOGIN SUCCESS:', result.payload);
         } else {
             setError((result.payload as string) || 'Login failed');
         }
-    };
+    } finally {
+        setLoading(false);
+    }
+};
 
     return (
         <SafeAreaView style={styles.container}>
